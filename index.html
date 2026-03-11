@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legado – Tu plataforma de gestión patrimonial</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #1a3a5c;
+      --primary-light: #2563a8;
+      --accent: #d4a843;
+      --accent-dark: #b8912e;
+      --bg: #f8f9fc;
+      --surface: #ffffff;
+      --text: #1e2d3d;
+      --text-muted: #6b7a8d;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,.10);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,.13);
+      --radius: 12px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== UTILITIES ===== */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 28px; border-radius: 8px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      transition: all .2s ease; border: none;
+    }
+    .btn-primary {
+      background: var(--accent); color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(212,168,67,.4); }
+    .btn-outline {
+      background: transparent; color: var(--surface);
+      border: 2px solid rgba(255,255,255,.5);
+    }
+    .btn-outline:hover { border-color: var(--surface); background: rgba(255,255,255,.1); }
+    .btn-dark {
+      background: var(--primary); color: #fff;
+    }
+    .btn-dark:hover { background: var(--primary-light); transform: translateY(-1px); }
+    .section-label {
+      display: inline-block; font-size: 13px; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 12px;
+    }
+    .section-title { font-size: clamp(28px, 4vw, 42px); font-weight: 700; line-height: 1.2; color: var(--primary); }
+    .section-sub { font-size: 18px; color: var(--text-muted); margin-top: 12px; max-width: 580px; }
+
+    /* ===== HEADER / NAV ===== */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(26,58,92,.97); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--accent); display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 900; color: var(--primary);
+    }
+    .logo-text { font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -.5px; }
+    .logo-text span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { color: rgba(255,255,255,.75); font-size: 15px; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .nav-login { color: rgba(255,255,255,.8); font-size: 15px; font-weight: 500; }
+    .nav-login:hover { color: #fff; }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #0f2540 50%, #1a3a5c 100%);
+      padding: 100px 0 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,168,67,.12) 0%, transparent 70%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(212,168,67,.15); border: 1px solid rgba(212,168,67,.3);
+      color: var(--accent); padding: 6px 14px; border-radius: 20px;
+      font-size: 13px; font-weight: 600; margin-bottom: 24px;
+    }
+    .hero-title {
+      font-size: clamp(36px, 5vw, 58px); font-weight: 800;
+      color: #fff; line-height: 1.1; margin-bottom: 20px;
+    }
+    .hero-title em { color: var(--accent); font-style: normal; }
+    .hero-desc { font-size: 18px; color: rgba(255,255,255,.75); margin-bottom: 36px; line-height: 1.7; }
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-stats { display: flex; gap: 32px; margin-top: 48px; }
+    .stat { }
+    .stat-num { font-size: 28px; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 13px; color: rgba(255,255,255,.6); }
+    .hero-visual {
+      position: relative;
+    }
+    .dashboard-mockup {
+      background: var(--surface); border-radius: 16px;
+      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,.1);
+      overflow: hidden;
+    }
+    .mockup-header {
+      background: var(--primary); padding: 14px 20px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .d1 { background: #ff5f57; } .d2 { background: #febc2e; } .d3 { background: #28c840; }
+    .mockup-title { color: rgba(255,255,255,.6); font-size: 12px; margin-left: 8px; }
+    .mockup-body { padding: 20px; }
+    .mock-card {
+      background: var(--bg); border-radius: 10px; padding: 16px; margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .mock-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .mock-label { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+    .mock-value { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .mock-change { font-size: 12px; color: #16a34a; font-weight: 600; }
+    .mock-bar-wrap { background: var(--border); border-radius: 4px; height: 6px; margin-top: 8px; }
+    .mock-bar { height: 6px; border-radius: 4px; background: linear-gradient(90deg, var(--primary-light), var(--accent)); }
+    .mock-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .mock-row:last-child { border-bottom: none; }
+    .mock-name { color: var(--text); font-weight: 500; }
+    .mock-amount { color: var(--primary); font-weight: 700; }
+    .mock-status { font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: 600; }
+    .status-active { background: #dcfce7; color: #16a34a; }
+    .status-pending { background: #fef9c3; color: #ca8a04; }
+
+    /* ===== TRUST BAR ===== */
+    .trust-bar {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+    }
+    .trust-inner { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+    .trust-text { font-size: 13px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+    .trust-logos { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+    .trust-logo {
+      font-size: 14px; font-weight: 700; color: #cbd5e1;
+      letter-spacing: .05em; text-transform: uppercase;
+    }
+
+    /* ===== FEATURES ===== */
+    .features { padding: 96px 0; }
+    .features-header { text-align: center; margin-bottom: 64px; }
+    .features-header .section-sub { margin: 12px auto 0; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .feature-card {
+      background: var(--surface); border-radius: var(--radius);
+      padding: 32px; border: 1px solid var(--border);
+      transition: all .25s ease; position: relative; overflow: hidden;
+    }
+    .feature-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--primary-light), var(--accent));
+      opacity: 0; transition: opacity .25s;
+    }
+    .feature-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin-bottom: 20px;
+    }
+    .feature-title { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+    .feature-desc { font-size: 15px; color: var(--text-muted); line-height: 1.65; }
+
+    /* ===== HOW IT WORKS ===== */
+    .how-it-works { background: var(--primary); padding: 96px 0; }
+    .how-it-works .section-title { color: #fff; }
+    .how-it-works .section-sub { color: rgba(255,255,255,.65); }
+    .how-header { margin-bottom: 64px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .step {
+      text-align: center; padding: 32px 20px;
+      background: rgba(255,255,255,.05); border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.1);
+      transition: background .2s;
+    }
+    .step:hover { background: rgba(255,255,255,.09); }
+    .step-num {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--accent); color: var(--primary);
+      font-size: 20px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .step-title { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .step-desc { font-size: 14px; color: rgba(255,255,255,.6); line-height: 1.65; }
+
+    /* ===== PRICING ===== */
+    .pricing { padding: 96px 0; background: var(--bg); }
+    .pricing-header { text-align: center; margin-bottom: 64px; }
+    .pricing-toggle {
+      display: inline-flex; background: var(--surface);
+      border-radius: 8px; padding: 4px; margin-top: 24px;
+      border: 1px solid var(--border);
+    }
+    .toggle-btn {
+      padding: 8px 20px; border-radius: 6px; font-size: 14px; font-weight: 600;
+      cursor: pointer; border: none; background: transparent; color: var(--text-muted);
+      transition: all .2s;
+    }
+    .toggle-btn.active { background: var(--primary); color: #fff; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: start; }
+    .price-card {
+      background: var(--surface); border-radius: var(--radius);
+      padding: 36px 32px; border: 2px solid var(--border);
+      transition: all .25s;
+    }
+    .price-card.featured {
+      border-color: var(--primary-light); position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+    .featured-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: var(--primary);
+      padding: 4px 16px; border-radius: 20px; font-size: 12px; font-weight: 700;
+      white-space: nowrap;
+    }
+    .plan-name { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin-bottom: 8px; }
+    .plan-price { font-size: 48px; font-weight: 800; color: var(--primary); line-height: 1; }
+    .plan-price sup { font-size: 24px; vertical-align: super; }
+    .plan-price span { font-size: 16px; font-weight: 500; color: var(--text-muted); }
+    .plan-desc { font-size: 14px; color: var(--text-muted); margin: 12px 0 28px; }
+    .plan-features { list-style: none; margin-bottom: 32px; }
+    .plan-features li {
+      padding: 8px 0; font-size: 14px; color: var(--text);
+      display: flex; align-items: center; gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .plan-features li:last-child { border-bottom: none; }
+    .check { color: var(--accent); font-size: 16px; font-weight: 700; flex-shrink: 0; }
+    .cross { color: #cbd5e1; font-size: 16px; flex-shrink: 0; }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials { padding: 96px 0; background: var(--surface); }
+    .testimonials-header { text-align: center; margin-bottom: 60px; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .testimonial-card {
+      background: var(--bg); border-radius: var(--radius);
+      padding: 32px; border: 1px solid var(--border);
+    }
+    .stars { color: var(--accent); font-size: 18px; margin-bottom: 16px; letter-spacing: 2px; }
+    .testimonial-text { font-size: 15px; color: var(--text); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 700; color: #fff; flex-shrink: 0;
+    }
+    .av1 { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .av2 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .av3 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .author-name { font-size: 14px; font-weight: 700; color: var(--primary); }
+    .author-role { font-size: 12px; color: var(--text-muted); }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      padding: 96px 0; text-align: center;
+    }
+    .cta-section .section-title { color: #fff; margin-bottom: 16px; }
+    .cta-section p { color: rgba(255,255,255,.75); font-size: 18px; margin-bottom: 40px; }
+    .cta-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .cta-note { font-size: 13px; color: rgba(255,255,255,.5); margin-top: 16px; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0d1f31; color: rgba(255,255,255,.6);
+      padding: 64px 0 32px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand .logo-text { font-size: 20px; margin-bottom: 14px; }
+    .footer-desc { font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+    .social-links { display: flex; gap: 12px; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center;
+      font-size: 16px; transition: background .2s; cursor: pointer;
+    }
+    .social-btn:hover { background: rgba(255,255,255,.15); }
+    .footer-col h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.9); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { font-size: 14px; color: rgba(255,255,255,.55); transition: color .2s; }
+    .footer-col a:hover { color: rgba(255,255,255,.9); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+      font-size: 13px;
+    }
+    .footer-bottom-links { display: flex; gap: 24px; }
+    .footer-bottom-links a { color: rgba(255,255,255,.4); }
+    .footer-bottom-links a:hover { color: rgba(255,255,255,.8); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <nav class="container">
+    <div class="logo">
+      <div class="logo-icon">L</div>
+      <div class="logo-text">Leg<span>ado</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#features">Funcionalidades</a>
+      <a href="#how">¿Cómo funciona?</a>
+      <a href="#pricing">Precios</a>
+      <a href="#testimonials">Clientes</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#" class="nav-login">Iniciar sesión</a>
+      <a href="#" class="btn btn-primary">Prueba gratis</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span>✦</span> Nuevo · Gestión patrimonial inteligente
+        </div>
+        <h1 class="hero-title">
+          Protege y organiza tu <em>legado familiar</em> de forma digital
+        </h1>
+        <p class="hero-desc">
+          Legado es la plataforma SaaS que permite a familias, asesores y notarios gestionar activos,
+          voluntades y documentos importantes en un solo lugar seguro y accesible.
+        </p>
+        <div class="hero-cta">
+          <a href="#" class="btn btn-primary">Comenzar gratis →</a>
+          <a href="#how" class="btn btn-outline">Ver demo</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num">+12k</div>
+            <div class="stat-label">Familias registradas</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">98%</div>
+            <div class="stat-label">Satisfacción del cliente</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">256-bit</div>
+            <div class="stat-label">Cifrado AES</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="dashboard-mockup">
+          <div class="mockup-header">
+            <div class="mockup-dot d1"></div>
+            <div class="mockup-dot d2"></div>
+            <div class="mockup-dot d3"></div>
+            <div class="mockup-title">Dashboard · Patrimonio familiar</div>
+          </div>
+          <div class="mockup-body">
+            <div class="mock-card">
+              <div class="mock-card-header">
+                <span class="mock-label">Patrimonio total</span>
+                <span class="mock-change">▲ +3.4% este mes</span>
+              </div>
+              <div class="mock-value">€ 1,247,500</div>
+              <div class="mock-bar-wrap"><div class="mock-bar" style="width:72%"></div></div>
+            </div>
+            <div class="mock-card">
+              <div class="mock-card-header">
+                <span class="mock-label">Activos registrados</span>
+              </div>
+              <div class="mock-row">
+                <span class="mock-name">🏠 Vivienda principal</span>
+                <span class="mock-amount">€ 380,000</span>
+                <span class="mock-status status-active">Activo</span>
+              </div>
+              <div class="mock-row">
+                <span class="mock-name">📈 Cartera de inversión</span>
+                <span class="mock-amount">€ 210,000</span>
+                <span class="mock-status status-active">Activo</span>
+              </div>
+              <div class="mock-row">
+                <span class="mock-name">🏢 Local comercial</span>
+                <span class="mock-amount">€ 155,000</span>
+                <span class="mock-status status-pending">Revisión</span>
+              </div>
+              <div class="mock-row">
+                <span class="mock-name">🌿 Finca rural</span>
+                <span class="mock-amount">€ 92,000</span>
+                <span class="mock-status status-active">Activo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST BAR ===== -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-inner">
+      <span class="trust-text">Confiado por líderes de la industria:</span>
+      <div class="trust-logos">
+        <span class="trust-logo">Notaria Digital</span>
+        <span class="trust-logo">GestorMax</span>
+        <span class="trust-logo">FamilyTrust</span>
+        <span class="trust-logo">Asesoría Bernal</span>
+        <span class="trust-logo">HerenciaNet</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FEATURES ===== -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="features-header">
+      <span class="section-label">Funcionalidades</span>
+      <h2 class="section-title">Todo lo que necesitas para gestionar tu patrimonio</h2>
+      <p class="section-sub">
+        Desde la catalogación de bienes hasta la planificación sucesoria, Legado centraliza
+        todo en una plataforma intuitiva y segura.
+      </p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🗂️</div>
+        <h3 class="feature-title">Inventario de Activos</h3>
+        <p class="feature-desc">
+          Registra y organiza todos tus bienes: inmuebles, cuentas bancarias, inversiones, joyas,
+          vehículos y más. Con categorías personalizables y valoración actualizada.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3 class="feature-title">Gestión Documental</h3>
+        <p class="feature-desc">
+          Almacena escrituras, contratos, testamentos y seguros en un repositorio cifrado.
+          Acceso controlado para familiares y asesores autorizados.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚖️</div>
+        <h3 class="feature-title">Planificación Sucesoria</h3>
+        <p class="feature-desc">
+          Define beneficiarios, porcentajes de herencia y voluntades anticipadas con asistencia
+          legal integrada. Cumplimiento normativo automático.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👨‍👩‍👧</div>
+        <h3 class="feature-title">Acceso Familiar</h3>
+        <p class="feature-desc">
+          Invita a miembros de tu familia y asesores con roles y permisos diferenciados.
+          Cada usuario ve solo lo que necesita ver.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <h3 class="feature-title">Alertas Inteligentes</h3>
+        <p class="feature-desc">
+          Recibe notificaciones sobre vencimiento de seguros, renovaciones de contratos
+          y cambios de valoración para actuar a tiempo.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3 class="feature-title">Informes y Analíticas</h3>
+        <p class="feature-desc">
+          Visualiza la evolución de tu patrimonio con gráficos detallados. Exporta informes
+          en PDF para asesores fiscales o reuniones familiares.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-it-works" id="how">
+  <div class="container">
+    <div class="how-header">
+      <span class="section-label">¿Cómo funciona?</span>
+      <h2 class="section-title">En funcionamiento en minutos</h2>
+      <p class="section-sub">Sin instalaciones, sin papeleos. Empieza a organizar tu legado hoy mismo.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3 class="step-title">Crea tu cuenta</h3>
+        <p class="step-desc">Regístrate en menos de 2 minutos con tu correo electrónico. Sin tarjeta de crédito requerida.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3 class="step-title">Registra tus activos</h3>
+        <p class="step-desc">Añade tus bienes con nuestro asistente guiado. Importa datos bancarios automáticamente.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3 class="step-title">Invita a tu equipo</h3>
+        <p class="step-desc">Comparte el acceso con familiares, abogados o asesores financieros con permisos granulares.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3 class="step-title">Tu legado protegido</h3>
+        <p class="step-desc">Mantén todo actualizado y recibe alertas inteligentes. Tu familia estará preparada siempre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="pricing-header">
+      <span class="section-label">Precios</span>
+      <h2 class="section-title">Planes para cada familia</h2>
+      <p class="section-sub" style="margin: 12px auto 0;">Sin costes ocultos. Cancela en cualquier momento.</p>
+      <div class="pricing-toggle">
+        <button class="toggle-btn active">Mensual</button>
+        <button class="toggle-btn">Anual  <span style="color:var(--accent);font-size:11px;margin-left:4px;">−20%</span></button>
+      </div>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="plan-name">Básico</div>
+        <div class="plan-price"><sup>€</sup>9<span>/mes</span></div>
+        <p class="plan-desc">Ideal para familias que empiezan a organizar su patrimonio.</p>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Hasta 15 activos</li>
+          <li><span class="check">✓</span> 2 usuarios</li>
+          <li><span class="check">✓</span> 5 GB almacenamiento</li>
+          <li><span class="check">✓</span> Alertas básicas</li>
+          <li><span class="cross">✗</span> Integración bancaria</li>
+          <li><span class="cross">✗</span> Soporte prioritario</li>
+        </ul>
+        <a href="#" class="btn btn-dark" style="width:100%;justify-content:center;">Empezar gratis</a>
+      </div>
+      <div class="price-card featured">
+        <div class="featured-badge">⭐ Más popular</div>
+        <div class="plan-name">Familiar</div>
+        <div class="plan-price"><sup>€</sup>29<span>/mes</span></div>
+        <p class="plan-desc">Para familias con un patrimonio complejo y múltiples miembros.</p>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Activos ilimitados</li>
+          <li><span class="check">✓</span> 10 usuarios</li>
+          <li><span class="check">✓</span> 50 GB almacenamiento</li>
+          <li><span class="check">✓</span> Alertas inteligentes</li>
+          <li><span class="check">✓</span> Integración bancaria</li>
+          <li><span class="cross">✗</span> Soporte prioritario</li>
+        </ul>
+        <a href="#" class="btn btn-primary" style="width:100%;justify-content:center;">Comenzar ahora</a>
+      </div>
+      <div class="price-card">
+        <div class="plan-name">Profesional</div>
+        <div class="plan-price"><sup>€</sup>79<span>/mes</span></div>
+        <p class="plan-desc">Para asesores, notarías y gestores que trabajan con múltiples familias.</p>
+        <ul class="plan-features">
+          <li><span class="check">✓</span> Multi-familia ilimitada</li>
+          <li><span class="check">✓</span> Usuarios ilimitados</li>
+          <li><span class="check">✓</span> 500 GB almacenamiento</li>
+          <li><span class="check">✓</span> Alertas inteligentes</li>
+          <li><span class="check">✓</span> Integración bancaria</li>
+          <li><span class="check">✓</span> Soporte prioritario 24/7</li>
+        </ul>
+        <a href="#" class="btn btn-dark" style="width:100%;justify-content:center;">Contactar ventas</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="testimonials-header">
+      <span class="section-label">Testimonios</span>
+      <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">
+          "Legado nos permitió organizar el patrimonio familiar de manera clara y segura. Cuando falleció
+          mi padre, tener todo en orden fue un alivio enorme para la familia."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar av1">ML</div>
+          <div>
+            <div class="author-name">María López</div>
+            <div class="author-role">Empresaria · Madrid</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">
+          "Como asesor patrimonial, Legado ha transformado la forma en que gestiono los expedientes de mis
+          clientes. La colaboración con las familias es ahora fluida y transparente."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar av2">JR</div>
+          <div>
+            <div class="author-name">Javier Rodríguez</div>
+            <div class="author-role">Asesor Patrimonial · Barcelona</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">
+          "La integración bancaria y las alertas automáticas nos ahorran horas de trabajo al mes.
+          La plataforma más completa que hemos probado para gestión de legados familiares."
+        </p>
+        <div class="testimonial-author">
+          <div class="author-avatar av3">AG</div>
+          <div>
+            <div class="author-name">Ana García</div>
+            <div class="author-role">Notaria · Sevilla</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="section-title">Empieza a proteger tu legado hoy</h2>
+    <p>Únete a más de 12.000 familias que ya confían en Legado. Gratis durante 30 días.</p>
+    <div class="cta-buttons">
+      <a href="#" class="btn btn-primary">Crear cuenta gratuita →</a>
+      <a href="#" class="btn btn-outline">Hablar con un experto</a>
+    </div>
+    <p class="cta-note">Sin tarjeta de crédito · Cancela cuando quieras · Soporte en español</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">Leg<span style="color:var(--accent)">ado</span></div>
+        <p class="footer-desc">
+          La plataforma líder en gestión y planificación del patrimonio familiar en España y Latinoamérica.
+          Seguridad, claridad y tranquilidad para tu familia.
+        </p>
+        <div class="social-links">
+          <div class="social-btn">𝕏</div>
+          <div class="social-btn">in</div>
+          <div class="social-btn">f</div>
+          <div class="social-btn">📷</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Producto</h4>
+        <ul>
+          <li><a href="#">Funcionalidades</a></li>
+          <li><a href="#">Precios</a></li>
+          <li><a href="#">Seguridad</a></li>
+          <li><a href="#">Integraciones</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#">Sobre nosotros</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Prensa</a></li>
+          <li><a href="#">Afiliados</a></li>
+          <li><a href="#">Empleo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Soporte</h4>
+        <ul>
+          <li><a href="#">Centro de ayuda</a></li>
+          <li><a href="#">Contacto</a></li>
+          <li><a href="#">API Docs</a></li>
+          <li><a href="#">Status</a></li>
+          <li><a href="#">Comunidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Legado Technologies S.L. Todos los derechos reservados.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacidad</a>
+        <a href="#">Términos</a>
+        <a href="#">Cookies</a>
+        <a href="#">RGPD</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Pricing toggle
+  const toggleBtns = document.querySelectorAll('.toggle-btn');
+  const prices = { monthly: ['9', '29', '79'], annual: ['7', '23', '63'] };
+  const planPrices = document.querySelectorAll('.plan-price');
+
+  toggleBtns.forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      toggleBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mode = i === 0 ? 'monthly' : 'annual';
+      planPrices.forEach((el, j) => {
+        const sup = el.querySelector('sup');
+        const span = el.querySelector('span');
+        el.textContent = prices[mode][j];
+        el.prepend(sup);
+        el.append(span);
+      });
+    });
+  });
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => {
+          l.style.color = l.getAttribute('href') === '#' + e.target.id
+            ? '#ffffff' : 'rgba(255,255,255,.75)';
+        });
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
